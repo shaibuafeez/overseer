@@ -39,24 +39,55 @@ OVERSEER turns your assemblies into an **AI-driven defense network**:
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        OVERSEER SYSTEM                              │
-│                                                                     │
-│  ┌──────────────┐    ┌───────────────────┐    ┌──────────────────┐ │
-│  │   Dashboard   │◄──►│     Engine         │───►│   Sui Blockchain │ │
-│  │   (React)     │    │   (TypeScript)     │    │   (Move)         │ │
-│  │              │    │                   │    │                  │ │
-│  │ Threat Radar │ ws │ ThreatAnalyzer    │    │ Gate Extension   │ │
-│  │ Gate Panel   │◄──►│ MarketAnalyzer    │    │ Turret Extension │ │
-│  │ Turret Panel │    │ PolicyPlanner     │    │ Storage Extension│ │
-│  │ Storage Panel│http│ WorldDataBridge   │    │                  │ │
-│  │ NL Commands  │◄──►│ Strategist (LLM)  │    │ Typed-witness    │ │
-│  │ Activity Log │    │ WebSocket server  │    │ BCS encoding     │ │
-│  └──────────────┘    └───────────────────┘    └──────────────────┘ │
-│                                                                     │
-│  Polls threats: 30s │ Polls market: 5min │ Strategy loop: 15min    │
-└─────────────────────────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Dashboard["Dashboard (React)"]
+        TR[Threat Radar]
+        GP[Gate Panel]
+        TP[Turret Panel]
+        SP[Storage Panel]
+        CMD[NL Command Bar]
+        LOG[Activity Log]
+    end
+
+    subgraph Engine["Engine (TypeScript)"]
+        TA[ThreatAnalyzer<br/>every 30s]
+        MA[MarketAnalyzer<br/>every 5min]
+        PP[PolicyPlanner<br/>every 15min]
+        WDB[WorldDataBridge]
+        STR[Strategist - LLM]
+        HUB[StateHub + WebSocket]
+    end
+
+    subgraph Blockchain["Sui Blockchain (Move)"]
+        GE[Gate Extension<br/>Diplomacy & Tolls]
+        TE[Turret Extension<br/>BCS Target Scoring]
+        SE[Storage Extension<br/>Dynamic Pricing]
+        WC[World Contracts<br/>Character · Gate · Turret · StorageUnit]
+    end
+
+    subgraph External["EVE Frontier"]
+        API[World API<br/>Ships · Types · Solar Systems]
+        GAME[Game Server<br/>Assemblies · Events]
+    end
+
+    Dashboard <-->|WebSocket + HTTP| Engine
+    CMD -->|Natural Language| STR
+    STR --> PP
+
+    API --> WDB
+    WDB --> TA
+    WDB --> MA
+    TA --> PP
+    MA --> PP
+    PP --> HUB
+    HUB --> Dashboard
+
+    Engine -->|authorize_extension<br/>configure_rules| Blockchain
+    GE --> WC
+    TE --> WC
+    SE --> WC
+    GAME --> API
 ```
 
 **Three layers, one brain:**

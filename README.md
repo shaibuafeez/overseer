@@ -1,83 +1,101 @@
 # OVERSEER
 
-**AI-Powered Civilization Autopilot for EVE Frontier**
+### AI-Powered Civilization Autopilot for EVE Frontier
 
-OVERSEER is an autonomous command layer that manages Smart Turrets, Gates, and Storage Units in EVE Frontier. It reads live game state from the World API, analyzes threats and market conditions, and derives actionable policies for every assembly type. Natural-language commands let operators change posture, toll rules, and pricing strategy in real time.
+> You sleep. Your gates filter hostiles. Your turrets prioritize threats. Your storage prices dynamically. You wake up defended and profitable.
 
-Deploy it. Sleep. Wake up defended and profitable.
+OVERSEER is an autonomous command layer for EVE Frontier's Smart Assemblies. It reads live game state, analyzes threats and market conditions in real time, and derives actionable policies for every assembly you own — without you being online.
+
+**Think Clash of Clans defenses, but they think for themselves.**
+
+---
+
+## The Problem
+
+In EVE Frontier, you own structures in space — gates, turrets, storage units. The universe doesn't pause when you log off:
+
+- **Enemies fly through your gate** while you sleep
+- **Your turrets shoot the wrong target** because they can't prioritize
+- **Market prices shift** and your storage sells at a loss
+- **You can't be online 24/7** — but your enemies can attack anytime
+
+Players in EVE-style games hire people across timezones, run manual spreadsheets, and still lose assets to off-hours attacks.
+
+## The Solution
+
+OVERSEER turns your assemblies into an **AI-driven defense network**:
+
+| Assembly | What OVERSEER Does |
+|----------|-------------------|
+| **Smart Gate** | Allies pass freely. Hostiles blocked. Neutrals pay a toll. Corpse-bounty collection in one transaction. |
+| **Smart Turret** | Multi-factor target scoring: aggression, HP state, behavior, ship class. Autocannon/plasma/howitzer specialization. |
+| **Smart Storage** | Ratio-based dynamic pricing. Scarcity detection. Premium/discount/hold directives per item type. |
+
+**You set the policy. OVERSEER executes it 24/7.**
+
+"Lock the gate and set turrets to aggressive" — typed in natural language, applied across all assemblies instantly.
+
+---
 
 ## Architecture
 
 ```
-  Dashboard (React)          Engine (TypeScript)          Contracts (Sui Move)
- ┌───────────────┐         ┌───────────────────┐        ┌──────────────────────┐
- │ Threat Map    │◄──ws───►│ ThreatAnalyzer    │        │ overseer_gate_ext    │
- │ Gate Panel    │         │ MarketAnalyzer    │        │ overseer_storage_ext │
- │ Turret Panel  │  http   │ PolicyPlanner     │        │ overseer_turret_ext  │
- │ Storage Panel │◄───────►│ Strategist (LLM)  │        │                      │
- │ NL Commands   │         │ WebSocket server  │        │ Typed-witness pattern│
- │ Planner View  │         │ World API client  │        │ BCS target scoring   │
- └───────────────┘         └───────────────────┘        └──────────────────────┘
-    @evefrontier/dapp-kit      Polls threats 30s            world::gate
-    @mysten/dapp-kit-react     Polls market 5min            world::turret
-    EVE Vault wallet           Strategy loop 15min          world::storage_unit
+┌─────────────────────────────────────────────────────────────────────┐
+│                        OVERSEER SYSTEM                              │
+│                                                                     │
+│  ┌──────────────┐    ┌───────────────────┐    ┌──────────────────┐ │
+│  │   Dashboard   │◄──►│     Engine         │───►│   Sui Blockchain │ │
+│  │   (React)     │    │   (TypeScript)     │    │   (Move)         │ │
+│  │              │    │                   │    │                  │ │
+│  │ Threat Radar │ ws │ ThreatAnalyzer    │    │ Gate Extension   │ │
+│  │ Gate Panel   │◄──►│ MarketAnalyzer    │    │ Turret Extension │ │
+│  │ Turret Panel │    │ PolicyPlanner     │    │ Storage Extension│ │
+│  │ Storage Panel│http│ WorldDataBridge   │    │                  │ │
+│  │ NL Commands  │◄──►│ Strategist (LLM)  │    │ Typed-witness    │ │
+│  │ Activity Log │    │ WebSocket server  │    │ BCS encoding     │ │
+│  └──────────────┘    └───────────────────┘    └──────────────────┘ │
+│                                                                     │
+│  Polls threats: 30s │ Polls market: 5min │ Strategy loop: 15min    │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-## What It Does
+**Three layers, one brain:**
 
-**Smart Turret AI** - Multi-factor target priority scoring. Evaluates behavior (attack, enter, stop), aggression history, HP state, and turret specialization (autocannon/plasma/howitzer) via BCS-encoded candidate lists.
+1. **Contracts** (Sui Move) — On-chain logic using EVE Frontier's typed-witness extension pattern. Gate diplomacy, turret targeting AI, and storage pricing — all verifiable on-chain.
 
-**Smart Gate AI** - Dynamic access control. Allies pass freely, hostiles are blocked, neutrals pay a toll. Corpse-bounty gate mode collects payment and issues jump permits in one transaction.
+2. **Engine** (TypeScript) — The brain. Pulls live data from the World API (ships, items, solar systems), runs threat analysis and market scoring, synthesizes unified policies. No mock data — real game state.
 
-**Smart Storage AI** - Autonomous vending. Ratio-based pricing book with scarcity-driven premium/discount/hold directives. Reserve pressure tracking across inventory.
+3. **Dashboard** (React) — Single-viewport command center. Threat radar, assembly panels, activity log, and a natural-language command bar.
 
-**Policy Planner** - Synthesizes threat intel, market feeds, and operator overrides into unified gate/turret/storage/planner policies with human-readable rationale.
+---
 
-**Natural Language Commands** - "Lock the gate and set turrets to aggressive" or "charge 3 fuel blocks from neutral traffic" parsed into actionable policy changes.
+## Smart Contracts — Deployed to Utopia
 
-**Strategy Dashboard** - Real-time web interface with threat radar, assembly panels, activity log, wallet connection (EVE Vault), and assembly context from the Sui GraphQL Indexer.
+Three Sui Move extension packages, live on the EVE Frontier Utopia testnet:
 
-## Monorepo
+### Gate Extension — Diplomacy & Access Control
+`overseer_gate_extension` · [View on Sui](https://suiscan.xyz/testnet/object/0xf8817f6ad54a0e3a0732ae263990a473dd525f2d56a25c5b4bfdd862699fb2ef)
 
-| Package | Description |
-|---------|-------------|
-| `packages/contracts` | Sui Move extension packages + TypeScript authorisation/config scripts |
-| `packages/engine` | TypeScript analysis engine: threat, market, diplomacy, toll, command policy |
-| `packages/dashboard` | React dashboard with `EveFrontierProvider` for wallet and assembly context |
-| `references` | Official `builder-scaffold`, `world-contracts`, and legacy `builder-examples` |
+- **Allied tribe permits** — configurable tribe ID + expiry duration
+- **Corpse bounty gate** — collect payment, issue jump permit, track bounties in one PTB
+- **Diplomacy gate** — tribe-aware access with on-chain authorization
 
-## Quick Start
+### Storage Extension — Dynamic Pricing
+`overseer_storage_extension` · [View on Sui](https://suiscan.xyz/testnet/object/0x5c1f894759e4e84e88c6fdc9b2bc1c9a59f689a075724710579bde628c88bc75)
 
-```bash
-# 1. Install
-pnpm install
+- **Shared PricingBook** — ratio-based swap rules (e.g., 10 ore → 5 fuel)
+- **Admin-configurable** — rules can be updated without redeployment
+- **Scarcity-aware** — engine adjusts ratios based on inventory pressure
 
-# 2. Copy env templates
-cp packages/engine/.env.example packages/engine/.env
+### Turret Extension — AI Target Priority
+`overseer_turret_extension` · [View on Sui](https://suiscan.xyz/testnet/object/0xc6ac092e162e08af9b99ecb469ad94bdb58fd39d584949eb3dbe1c7b595e755d)
 
-# 3. Build contracts
-pnpm --dir packages/contracts build
+- **BCS-encoded candidate scoring** — parses target list from the game server
+- **Multi-factor priority**: behavior change (+10K for attack start), aggression (+5K), low HP (+2K), ship class match (+1.5K)
+- **Turret specialization** — autocannon vs corvettes, plasma vs frigates, howitzer vs cruisers
+- **Tribe-aware** — never shoots friendlies
 
-# 4. Start the engine (port 8787)
-pnpm --dir packages/engine dev
-
-# 5. Start the dashboard (port 4173, proxies to engine)
-pnpm --dir packages/dashboard dev
-```
-
-Open `http://localhost:4173` to see the dashboard.
-
-## Contracts
-
-Three Sui Move extension packages using the typed-witness pattern against EVE Frontier's world API:
-
-| Package | World Module | What It Does |
-|---------|-------------|--------------|
-| `overseer_gate_extension` | `world::gate` | Allied-tribe permits, corpse-bounty toll gate |
-| `overseer_storage_extension` | `world::storage_unit` | Shared pricing book, ratio-based vending swaps |
-| `overseer_turret_extension` | `world::turret` | BCS target priority scoring with behavior/aggression/HP/specialization factors |
-
-### Deployed to Utopia (Sui Testnet)
+### On-Chain IDs
 
 | Extension | Package ID |
 |-----------|-----------|
@@ -85,62 +103,144 @@ Three Sui Move extension packages using the typed-witness pattern against EVE Fr
 | Storage | `0x5c1f894759e4e84e88c6fdc9b2bc1c9a59f689a075724710579bde628c88bc75` |
 | Turret | `0xc6ac092e162e08af9b99ecb469ad94bdb58fd39d584949eb3dbe1c7b595e755d` |
 
-### Publish to Testnet
+---
 
-```bash
-pnpm --dir packages/contracts publish:gate
-pnpm --dir packages/contracts publish:storage
-pnpm --dir packages/contracts publish:turret
+## Engine — The Brain
+
+The engine doesn't broadcast transactions blindly — it **analyzes and decides**, then scripts or the dApp apply changes on-chain.
+
+**Live World API integration:**
+- 11 real ship types (Chumaq, TADES, MAUL, Recurve, Reiver...)
+- 20+ real market items (Feral Data, Hull Repairer, Ophidian Sensor Cloak...)
+- 24,502 solar systems for spatial context
+
+**Analysis loops:**
+| Loop | Interval | What It Does |
+|------|----------|-------------|
+| Threat | 30s | Score contacts, update threat level, flag hostiles |
+| Market | 5min | Evaluate inventory, detect scarcity, adjust pricing directives |
+| Strategy | 15min | Synthesize all data into unified gate/turret/storage/planner policies |
+
+**API surface:**
+```
+GET  /api/snapshot    → Full engine state (policies, threats, market, logs)
+POST /api/command     → Natural-language command ("lock gate, aggressive turrets")
+POST /api/intel       → Push threat contacts
+POST /api/market      → Push market items
+WS   /ws              → Live snapshot stream
 ```
 
-### Authorise and Configure
+**Optional LLM support:** Connect OpenAI or Anthropic for enhanced natural-language command processing. Falls back to a rule-based parser when no LLM is configured.
 
-After publishing, fill in `packages/contracts/.env` with the published package ID and object IDs, then:
+---
+
+## Dashboard — Command Center
+
+A single-viewport command center. No scrolling, no bloat.
+
+- **Threat Radar** — SVG visualization of contacts with distance/bearing
+- **Gate Panel** — Current mode, access policy, toll status
+- **Turret Panel** — Posture, target count, engagement rules
+- **Storage Panel** — Pricing strategy, inventory pressure, directives
+- **Activity Log** — Timestamped decisions and state changes
+- **Command Bar** — Type natural-language orders, get instant feedback
+
+---
+
+## Quick Start
 
 ```bash
-# Authorise all extensions on your assemblies in one command
-pnpm --dir packages/contracts authorise:all
+# Clone
+git clone https://github.com/shaibuafeez/overseer.git
+cd overseer
 
-# Or individually
-pnpm --dir packages/contracts authorise:gate
-pnpm --dir packages/contracts configure:gate
-pnpm --dir packages/contracts authorise:storage
-pnpm --dir packages/contracts configure:storage
-pnpm --dir packages/contracts authorise:turret
+# Install
+pnpm install
+
+# Start the engine (port 8787) — pulls live World API data
+pnpm --filter @overseer/engine dev
+
+# Start the dashboard (port 4173, proxies to engine)
+pnpm --filter @overseer/dashboard dev
 ```
 
-## Engine
+Open `http://localhost:4173` — you'll see the command center with live game data.
 
-The engine is the brain. It does not broadcast transactions — it analyzes and decides, then the dApp and helper scripts apply changes onchain.
+### Build Contracts
 
-**Loops:** threat (30s), market (5min), strategy (15min)
+```bash
+# Build all three extensions
+pnpm --filter @overseer/contracts build
 
-**Snapshot surface:** `planner`, `gate`, `turret`, `storage`, `threats`, `market`, `logs`, `alerts`
+# Publish to Utopia
+cd packages/contracts/move-contracts/overseer_gate_extension && sui client publish -e testnet_utopia
+cd packages/contracts/move-contracts/overseer_storage_extension && sui client publish -e testnet_utopia
+cd packages/contracts/move-contracts/overseer_turret_extension && sui client publish -e testnet_utopia
+```
 
-**API:**
-- `GET /api/snapshot` - full engine state
-- `POST /api/command` - natural-language command
-- `POST /api/intel` - push threat contacts
-- `POST /api/market` - push market items
-- `WebSocket /ws` - live snapshot stream
+### Authorize Extensions on Assemblies
 
-**Feed files** (loaded automatically if present):
-- `overseer.intel.json` - threat contacts
-- `overseer.market.json` - market items
+After anchoring assemblies in-game, fill `packages/contracts/.env` and run:
 
-**LLM support:** Set `LLM_PROVIDER=openai` or `LLM_PROVIDER=anthropic` with API key for enhanced NL command processing. Falls back to rule-based parsing when no LLM is configured.
+```bash
+pnpm --filter @overseer/contracts authorise:all
+```
+
+This binds OVERSEER's AI to your gate, turret, and storage unit in one command.
+
+---
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Smart Contracts | Sui Move 2024 edition, typed-witness extension pattern |
-| World Dependency | Vendored `world` package (EVE Frontier world-contracts) |
-| Engine | TypeScript, Node.js, WebSocket (ws) |
-| Dashboard | React 19, Vite, Tailwind CSS, Recharts, Lucide icons |
-| Wallet | `@evefrontier/dapp-kit` + `@mysten/dapp-kit-react` + EVE Vault |
-| LLM | OpenAI or Anthropic API (optional) |
-| World API | `https://world-api-stillness.live.tech.evefrontier.com` |
+| Smart Contracts | Sui Move 2024, typed-witness extension pattern |
+| World Integration | Vendored `world` package (EVE Frontier world-contracts) |
+| Engine | TypeScript, Node.js, WebSocket |
+| Dashboard | React 19, Vite, Tailwind CSS |
+| Wallet | `@evefrontier/dapp-kit` + EVE Vault |
+| LLM | OpenAI / Anthropic API (optional) |
+| World API | EVE Frontier Stillness + Utopia endpoints |
+
+## Monorepo Structure
+
+```
+overseer/
+├── packages/
+│   ├── contracts/          # Sui Move extensions + TS authorization scripts
+│   │   ├── move-contracts/
+│   │   │   ├── overseer_gate_extension/
+│   │   │   ├── overseer_storage_extension/
+│   │   │   └── overseer_turret_extension/
+│   │   ├── ts-scripts/     # authorise-all, configure-gate, configure-storage
+│   │   └── vendor/world/   # EVE Frontier world-contracts dependency
+│   ├── engine/             # TypeScript analysis engine
+│   │   └── src/
+│   │       ├── analyzers/  # threat, market, policy planner
+│   │       ├── commanders/ # gate, turret, storage commanders
+│   │       ├── feeds/      # World API data bridge
+│   │       └── server/     # HTTP + WebSocket server
+│   └── dashboard/          # React command center
+│       └── src/
+│           ├── components/ # ThreatMap, GatePanel, TurretPanel, etc.
+│           └── hooks/      # useOverseer, useGameState
+├── package.json
+└── README.md
+```
+
+---
+
+## Hackathon Categories
+
+OVERSEER targets three tracks in the EVE Frontier x Sui 2026 Hackathon:
+
+**Utility** — Materially changes how players survive and compete. No more 3am gate checks.
+
+**Technical Implementation** — Clean monorepo architecture. Three Move contracts using the typed-witness pattern. Live World API integration. BCS-encoded turret targeting. Natural-language command parsing.
+
+**Live Frontier Integration** — All three extensions deployed and functioning on Utopia, interacting with real game data and ready for assembly binding.
+
+---
 
 ## License
 

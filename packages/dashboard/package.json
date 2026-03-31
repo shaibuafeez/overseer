@@ -1,0 +1,31 @@
+{
+  "name": "@overseer/dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "dev": "vite",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@evefrontier/dapp-kit": "^0.1.5",
+    "@mysten/dapp-kit-core": "^1.1.4",
+    "@mysten/dapp-kit-react": "^1.1.0",
+    "@mysten/sui": "^2.6.0",
+    "@tanstack/react-query": "^5.90.21",
+    "lucide-react": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "recharts": "^3.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.9.2",
+    "vite": "^8.0.3"
+  }
+}

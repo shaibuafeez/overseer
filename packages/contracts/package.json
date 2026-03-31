@@ -1,0 +1,35 @@
+{
+  "name": "@overseer/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm build:gate && pnpm build:storage && pnpm build:turret",
+    "build:gate": "cd move-contracts/overseer_gate_extension && sui move build -e testnet_stillness",
+    "build:storage": "cd move-contracts/overseer_storage_extension && sui move build -e testnet_stillness",
+    "build:turret": "cd move-contracts/overseer_turret_extension && sui move build -e testnet_stillness",
+    "publish:gate": "cd move-contracts/overseer_gate_extension && sui client publish -e testnet_stillness",
+    "publish:storage": "cd move-contracts/overseer_storage_extension && sui client publish -e testnet_stillness",
+    "publish:turret": "cd move-contracts/overseer_turret_extension && sui client publish -e testnet_stillness",
+    "configure:gate": "tsx ts-scripts/overseer_gate_extension/configure-gate-rules.ts",
+    "configure:storage": "tsx ts-scripts/overseer_storage_extension/configure-storage-rules.ts",
+    "authorise:gate": "tsx ts-scripts/overseer_gate_extension/authorise-gate-extension.ts",
+    "authorise:storage": "tsx ts-scripts/overseer_storage_extension/authorise-storage-extension.ts",
+    "authorise:turret": "tsx ts-scripts/overseer_turret_extension/authorise-turret-extension.ts",
+    "authorise:all": "tsx ts-scripts/authorise-all.ts",
+    "fmt": "prettier --write \"move-contracts/**/*.move\" \"ts-scripts/**/*.ts\"",
+    "lint": "prettier --check \"move-contracts/**/*.move\" \"ts-scripts/**/*.ts\"",
+    "test": "pnpm build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mysten/sui": "^2.6.0",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@mysten/prettier-plugin-move": "^0.3.5",
+    "@types/node": "^25.5.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.2"
+  }
+}

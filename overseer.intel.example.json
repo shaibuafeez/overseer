@@ -1,0 +1,22 @@
+{
+  "contacts": [
+    {
+      "characterId": 34001001,
+      "label": "Scout Alpha",
+      "shipTypeId": 82424,
+      "distance": 1600,
+      "recentKills": 9,
+      "aggression": 0.86,
+      "isKnownHostile": true
+    },
+    {
+      "characterId": 34001002,
+      "label": "Freighter Echo",
+      "shipTypeId": 82426,
+      "distance": 7800,
+      "recentKills": 0,
+      "aggression": 0.08,
+      "isKnownHostile": false
+    }
+  ]
+}

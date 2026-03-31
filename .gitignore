@@ -1,0 +1,16 @@
+node_modules
+.turbo
+dist
+out
+coverage
+.DS_Store
+.env
+.env.local
+packages/*/dist
+packages/*/out
+packages/*/.env
+packages/*/.env.local
+**/build/
+.claude/
+references/
+cache/

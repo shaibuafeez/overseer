@@ -1,0 +1,114 @@
+{
+  "systems": [
+    {
+      "namespaceLabel": "overseer",
+      "label": "OverseerGateSystem",
+      "namespace": "overseer",
+      "name": "OverseerGateSyst",
+      "systemId": "0x73796f766572736565720000000000004f766572736565724761746553797374",
+      "abi": [
+        "event AccessListUpdated(uint256 indexed smartGateId, uint256 indexed characterId, bool granted)",
+        "event AllowedTribeChanged(uint256 indexed smartGateId, uint256 tribeId)",
+        "event BlockListUpdated(uint256 indexed smartGateId, uint256 indexed characterId, bool blocked)",
+        "event GateModeChanged(uint256 indexed smartGateId, uint8 mode, uint8 threatLevel)",
+        "event TollAmountChanged(uint256 indexed smartGateId, uint256 tollAmount)",
+        "function canJump(uint256 characterId, uint256 sourceGateId, uint256) view returns (bool)",
+        "function setAccessList(uint256 smartGateId, uint256[] characterIds, bool granted)",
+        "function setBlockList(uint256 smartGateId, uint256[] characterIds, bool blocked)",
+        "function setGateAllowedTribe(uint256 smartGateId, uint256 tribeId)",
+        "function setGateMode(uint256 smartGateId, uint8 mode)",
+        "function setThreatLevel(uint256 smartGateId, uint8 threatLevel)",
+        "function setTollAmount(uint256 smartGateId, uint256 tollAmount)"
+      ],
+      "worldAbi": [
+        "event AccessListUpdated(uint256 indexed smartGateId, uint256 indexed characterId, bool granted)",
+        "event AllowedTribeChanged(uint256 indexed smartGateId, uint256 tribeId)",
+        "event BlockListUpdated(uint256 indexed smartGateId, uint256 indexed characterId, bool blocked)",
+        "event GateModeChanged(uint256 indexed smartGateId, uint8 mode, uint8 threatLevel)",
+        "event TollAmountChanged(uint256 indexed smartGateId, uint256 tollAmount)",
+        "function overseer__canJump(uint256 characterId, uint256 sourceGateId, uint256) view returns (bool)",
+        "function overseer__setAccessList(uint256 smartGateId, uint256[] characterIds, bool granted)",
+        "function overseer__setBlockList(uint256 smartGateId, uint256[] characterIds, bool blocked)",
+        "function overseer__setGateAllowedTribe(uint256 smartGateId, uint256 tribeId)",
+        "function overseer__setGateMode(uint256 smartGateId, uint8 mode)",
+        "function overseer__setThreatLevel(uint256 smartGateId, uint8 threatLevel)",
+        "function overseer__setTollAmount(uint256 smartGateId, uint256 tollAmount)"
+      ]
+    },
+    {
+      "namespaceLabel": "overseer",
+      "label": "OverseerStorageSystem",
+      "namespace": "overseer",
+      "name": "OverseerStorageS",
+      "systemId": "0x73796f766572736565720000000000004f7665727365657253746f7261676553",
+      "abi": [
+        "error EphemeralInteractSystemLib_CallingFromRootSystem()",
+        "event PriceUpdated(uint256 indexed smartStorageUnitId, uint256 indexed itemIn, uint256 itemOut, uint64 ratioIn, uint64 ratioOut, bool enabled)",
+        "event PricingStrategyChanged(uint256 indexed smartStorageUnitId, uint8 strategy)",
+        "event TradeExecuted(uint256 indexed smartStorageUnitId, address indexed player, uint256 indexed itemIn, uint64 amountIn, uint64 amountOut)",
+        "function batchUpdatePrices(uint256 smartStorageUnitId, uint256[] itemIns, uint256[] itemOuts, uint64[] ratioIns, uint64[] ratioOuts)",
+        "function calculateExchange(uint256 smartStorageUnitId, uint256 itemIn, uint64 depositAmount) view returns (uint64 receiveAmount)",
+        "function execute(uint256 smartStorageUnitId, uint64 quantity, uint256 itemIn)",
+        "function recordTrade(uint256 smartStorageUnitId, uint64 amountOut)",
+        "function setPricingStrategy(uint256 smartStorageUnitId, uint8 strategy)",
+        "function setTradingEnabled(uint256 smartStorageUnitId, uint256 itemIn, bool enabled)",
+        "function updatePrice(uint256 smartStorageUnitId, uint256 itemIn, uint256 itemOut, uint64 ratioIn, uint64 ratioOut)"
+      ],
+      "worldAbi": [
+        "error EphemeralInteractSystemLib_CallingFromRootSystem()",
+        "event PriceUpdated(uint256 indexed smartStorageUnitId, uint256 indexed itemIn, uint256 itemOut, uint64 ratioIn, uint64 ratioOut, bool enabled)",
+        "event PricingStrategyChanged(uint256 indexed smartStorageUnitId, uint8 strategy)",
+        "event TradeExecuted(uint256 indexed smartStorageUnitId, address indexed player, uint256 indexed itemIn, uint64 amountIn, uint64 amountOut)",
+        "function overseer__batchUpdatePrices(uint256 smartStorageUnitId, uint256[] itemIns, uint256[] itemOuts, uint64[] ratioIns, uint64[] ratioOuts)",
+        "function overseer__calculateExchange(uint256 smartStorageUnitId, uint256 itemIn, uint64 depositAmount) view returns (uint64 receiveAmount)",
+        "function overseer__execute(uint256 smartStorageUnitId, uint64 quantity, uint256 itemIn)",
+        "function overseer__recordTrade(uint256 smartStorageUnitId, uint64 amountOut)",
+        "function overseer__setPricingStrategy(uint256 smartStorageUnitId, uint8 strategy)",
+        "function overseer__setTradingEnabled(uint256 smartStorageUnitId, uint256 itemIn, bool enabled)",
+        "function overseer__updatePrice(uint256 smartStorageUnitId, uint256 itemIn, uint256 itemOut, uint64 ratioIn, uint64 ratioOut)"
+      ]
+    },
+    {
+      "namespaceLabel": "overseer",
+      "label": "OverseerTurretSystem",
+      "namespace": "overseer",
+      "name": "OverseerTurretSy",
+      "systemId": "0x73796f766572736565720000000000004f766572736565725475727265745379",
+      "abi": [
+        "error AccessSystemLib_CallingFromRootSystem()",
+        "event AllowedTribeChanged(uint256 indexed smartTurretId, uint256 tribeId)",
+        "event AllyStatusChanged(uint256 indexed smartTurretId, uint256 indexed characterId, bool isAlly)",
+        "event PostureChanged(uint256 indexed smartTurretId, uint8 posture)",
+        "event ThreatScoreUpdated(uint256 indexed smartTurretId, uint256 indexed characterId, uint256 score, uint256 timestamp)",
+        "event ThresholdsChanged(uint256 indexed smartTurretId, uint256 passiveThreshold, uint256 defensiveThreshold, uint256 aggressiveThreshold)",
+        "function aggression((uint256 smartObjectId, ((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] priorityQueue, (uint256 weaponTypeId, uint256 ammoTypeId, uint256 chargesLeft) turret, (uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) aggressor, (uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) victim) aggressionParams) pure returns (((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] updatedPriorityQueue)",
+        "function batchSetThreatIntel(uint256 smartTurretId, uint256[] characterIds, uint256[] scores, bool[] allyStatuses)",
+        "function inProximity(uint256 smartTurretId, uint256, ((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] priorityQueue, (uint256 weaponTypeId, uint256 ammoTypeId, uint256 chargesLeft), (uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) turretTarget) view returns (((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] updatedPriorityQueue)",
+        "function setAllies(uint256 smartTurretId, uint256[] characterIds, bool isAlly)",
+        "function setAlly(uint256 smartTurretId, uint256 characterId, bool isAlly)",
+        "function setPosture(uint256 smartTurretId, uint8 posture)",
+        "function setPostureThresholds(uint256 smartTurretId, uint256 passiveThreshold, uint256 defensiveThreshold, uint256 aggressiveThreshold)",
+        "function setTurretAllowedTribe(uint256 smartTurretId, uint256 tribeId)",
+        "function updateThreatScores(uint256 smartTurretId, uint256[] characterIds, uint256[] scores)"
+      ],
+      "worldAbi": [
+        "error AccessSystemLib_CallingFromRootSystem()",
+        "event AllowedTribeChanged(uint256 indexed smartTurretId, uint256 tribeId)",
+        "event AllyStatusChanged(uint256 indexed smartTurretId, uint256 indexed characterId, bool isAlly)",
+        "event PostureChanged(uint256 indexed smartTurretId, uint8 posture)",
+        "event ThreatScoreUpdated(uint256 indexed smartTurretId, uint256 indexed characterId, uint256 score, uint256 timestamp)",
+        "event ThresholdsChanged(uint256 indexed smartTurretId, uint256 passiveThreshold, uint256 defensiveThreshold, uint256 aggressiveThreshold)",
+        "function overseer__aggression((uint256 smartObjectId, ((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] priorityQueue, (uint256 weaponTypeId, uint256 ammoTypeId, uint256 chargesLeft) turret, (uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) aggressor, (uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) victim) aggressionParams) pure returns (((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] updatedPriorityQueue)",
+        "function overseer__batchSetThreatIntel(uint256 smartTurretId, uint256[] characterIds, uint256[] scores, bool[] allyStatuses)",
+        "function overseer__inProximity(uint256 smartTurretId, uint256, ((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] priorityQueue, (uint256 weaponTypeId, uint256 ammoTypeId, uint256 chargesLeft), (uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) turretTarget) view returns (((uint256 shipId, uint256 shipTypeId, uint256 characterId, uint256 hpRatio, uint256 shieldRatio, uint256 armorRatio) target, uint256 weight)[] updatedPriorityQueue)",
+        "function overseer__setAllies(uint256 smartTurretId, uint256[] characterIds, bool isAlly)",
+        "function overseer__setAlly(uint256 smartTurretId, uint256 characterId, bool isAlly)",
+        "function overseer__setPosture(uint256 smartTurretId, uint8 posture)",
+        "function overseer__setPostureThresholds(uint256 smartTurretId, uint256 passiveThreshold, uint256 defensiveThreshold, uint256 aggressiveThreshold)",
+        "function overseer__setTurretAllowedTribe(uint256 smartTurretId, uint256 tribeId)",
+        "function overseer__updateThreatScores(uint256 smartTurretId, uint256[] characterIds, uint256[] scores)"
+      ]
+    }
+  ],
+  "createdAt": 1774784989181
+}

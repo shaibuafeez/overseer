@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "itemTypeId": 78515,
+      "label": "Heavy Water",
+      "basePrice": 1.75,
+      "competitorPrice": 1.68,
+      "inventory": 1200,
+      "targetInventory": 1500,
+      "scarcity": 0.2
+    },
+    {
+      "itemTypeId": 78437,
+      "label": "Fuel Block",
+      "basePrice": 2.3,
+      "competitorPrice": 2.15,
+      "inventory": 680,
+      "targetInventory": 900,
+      "scarcity": 0.32
+    }
+  ]
+}
